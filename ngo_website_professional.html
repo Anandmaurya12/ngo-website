@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AashaKiran Foundation — Light of Hope</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1D6A4A;
+    --green-light: #E8F5EE;
+    --green-mid: #2E8B62;
+    --amber: #D97706;
+    --amber-light: #FEF3C7;
+    --dark: #1A1A1A;
+    --muted: #5A5A5A;
+    --border: #E0E0D8;
+    --bg: #FAFAF7;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.25;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,250,247,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 68px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: white;
+    font-weight: 700;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--dark);
+    font-weight: 700;
+  }
+
+  .logo-text span { color: var(--green); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links a:hover { color: var(--green); }
+
+  .nav-cta {
+    background: var(--green);
+    color: white !important;
+    padding: 9px 22px;
+    border-radius: 50px;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--green-mid) !important; color: white; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 5% 60px;
+    gap: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(29,106,74,0.07) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green-light);
+    color: var(--green);
+    border: 1px solid rgba(29,106,74,0.2);
+    padding: 7px 16px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 4.5vw, 62px);
+    color: var(--dark);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green);
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 36px;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+  .btn-outline {
+    border: 1.5px solid var(--border);
+    color: var(--dark);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--green); color: var(--green); }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--green);
+    margin-bottom: 2px;
+  }
+
+  .stat-item p { font-size: 13px; color: var(--muted); }
+
+  /* Hero image side */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-card-main {
+    background: white;
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+  }
+
+  .hero-card-img {
+    width: 100%;
+    height: 220px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-card-tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .hero-card-main h3 {
+    font-size: 20px;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .hero-card-main p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .progress-bar {
+    background: var(--green-light);
+    border-radius: 50px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 50px;
+    width: 73%;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .float-badge {
+    position: absolute;
+    background: white;
+    border-radius: 14px;
+    padding: 12px 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .float-badge-top {
+    top: -16px;
+    right: -20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--amber);
+  }
+
+  .float-badge-bottom {
+    bottom: 20px;
+    left: -24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--green);
+    font-size: 12px;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 5%; }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 3vw, 42px);
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 48px;
+    line-height: 1.75;
+  }
+
+  /* ── MISSION ── */
+  .mission {
+    background: var(--green);
+    color: white;
+    padding: 80px 5%;
+    text-align: center;
+  }
+
+  .mission h2 {
+    font-size: clamp(26px, 3.5vw, 48px);
+    color: white;
+    max-width: 800px;
+    margin: 0 auto 20px;
+    line-height: 1.3;
+  }
+
+  .mission p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.8);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ── CAUSES / PROGRAMS ── */
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .program-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .program-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  }
+
+  .program-card-img {
+    width: 100%;
+    height: 160px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .program-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .program-card:hover .program-card-img img { transform: scale(1.05); }
+
+  .program-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .icon-green { background: var(--green-light); }
+  .icon-amber { background: var(--amber-light); }
+  .icon-blue { background: #EBF5FF; }
+  .icon-rose { background: #FFF0F3; }
+  .icon-purple { background: #F3F0FF; }
+  .icon-teal { background: #E0F7F4; }
+
+  .program-card h3 { font-size: 20px; margin-bottom: 10px; }
+  .program-card p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+
+  .card-count {
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  .card-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+
+  .card-link:hover { color: var(--green); }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .about-img-card {
+    border-radius: 20px;
+    overflow: hidden;
+    height: 200px;
+  }
+
+  .about-img-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .about-img-card:hover img { transform: scale(1.05); }
+
+  .about-img-card:nth-child(1) { margin-top: 24px; }
+  .about-img-card:nth-child(4) { margin-top: -24px; }
+
+  .values-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .value-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .value-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .value-item h4 { font-size: 16px; margin-bottom: 4px; }
+  .value-item p { font-size: 14px; color: var(--muted); }
+
+  /* ── IMPACT NUMBERS ── */
+  .impact { background: #F5F5F0; }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+
+  .impact-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+
+  .impact-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: var(--green);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .impact-label {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* ── TEAM ── */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+  }
+
+  .team-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+
+  .team-card:hover { transform: translateY(-3px); }
+
+  .team-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 auto 16px;
+  }
+
+  .av-1 { background: var(--green-light); color: var(--green); }
+  .av-2 { background: var(--amber-light); color: var(--amber); }
+  .av-3 { background: #EBF5FF; color: #185FA5; }
+  .av-4 { background: #F3F0FF; color: #534AB7; }
+
+  .team-card h3 { font-size: 17px; margin-bottom: 4px; }
+  .team-card .role { font-size: 13px; color: var(--green); font-weight: 500; margin-bottom: 8px; }
+  .team-card p { font-size: 13px; color: var(--muted); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: white; }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .testimonial-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+  }
+
+  .quote-mark {
+    font-size: 48px;
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .testimonial-card p {
+    font-size: 15px;
+    color: var(--dark);
+    line-height: 1.75;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .testi-av {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    background: var(--green-light);
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  .testi-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .testi-loc { font-size: 12px; color: var(--muted); }
+
+  /* ── DONATE / CTA ── */
+  .donate {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 100px 5%;
+  }
+
+  .donate h2 {
+    font-size: clamp(28px, 4vw, 52px);
+    color: white;
+    margin-bottom: 16px;
+  }
+
+  .donate p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    max-width: 540px;
+    margin: 0 auto 40px;
+  }
+
+  .donate-options {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  .donate-amt {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .donate-amt:hover, .donate-amt.active {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .btn-donate {
+    background: white;
+    color: var(--dark);
+    padding: 16px 48px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+  }
+
+  .btn-donate:hover { background: var(--green-light); }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-info h3 { font-size: 24px; margin-bottom: 16px; }
+  .contact-info p { font-size: 15px; color: var(--muted); margin-bottom: 32px; }
+
+  .contact-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--green-light);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-item h4 { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+  .contact-item p { font-size: 14px; color: var(--muted); margin: 0; }
+
+  .contact-form {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 36px;
+  }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--dark);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--green);
+    background: white;
+  }
+
+  .form-group textarea { height: 100px; resize: vertical; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0F1F18;
+    color: rgba(255,255,255,0.65);
+    padding: 60px 5% 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    line-height: 1.75;
+    margin-top: 16px;
+    max-width: 280px;
+  }
+
+  .footer-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: white;
+    font-weight: 700;
+  }
+
+  .footer-logo-text span { color: #5DCAA5; }
+
+  .footer-col h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: white;
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    margin-bottom: 10px;
+  }
+
+  .footer-col ul li a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: #5DCAA5; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-btn {
+    width: 34px;
+    height: 34px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .social-btn:hover { background: var(--green); color: white; }
+
+  /* ── GALLERY ── */
+  .gallery { background: #F5F5F0; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 200px 200px;
+    gap: 12px;
+  }
+
+  .gallery-item {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+  }
+
+  .gallery-item:hover img { transform: scale(1.08); }
+
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-item.wide { grid-column: span 2; }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(29,106,74,0);
+    transition: background 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+  }
+
+  .gallery-item:hover .gallery-overlay { background: rgba(29,106,74,0.45); }
+
+  .gallery-caption {
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  .gallery-item:hover .gallery-caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 40px; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-visual { display: none; }
+    .impact-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item.tall, .gallery-item.wide { grid-row: span 1; grid-column: span 1; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu.open { display: flex; }
+    .trust-bar-inner { flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  @media (max-width: 600px) {
+    .impact-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { flex-direction: column; gap: 16px; }
+    .donate-options { gap: 10px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  }
+
+  /* ── SCROLL PROGRESS BAR ── */
+  #scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--green), var(--amber));
+    z-index: 9999;
+    transition: width 0.1s linear;
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--green-light);
+    border-bottom: 1px solid rgba(29,106,74,0.12);
+    padding: 10px 5%;
+  }
+  .trust-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--green);
+  }
+  .trust-item .trust-icon {
+    font-size: 15px;
+  }
+  .trust-divider {
+    width: 1px;
+    height: 14px;
+    background: rgba(29,106,74,0.2);
+  }
+
+  /* ── HAMBURGER MENU ── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 200;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--dark);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 68px; left: 0; right: 0;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    padding: 24px 5%;
+    gap: 0;
+    z-index: 150;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+  .mobile-menu a {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--dark);
+    text-decoration: none;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    display: block;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu a:hover { color: var(--green); }
+  .mobile-menu .m-cta {
+    margin-top: 16px;
+    background: var(--green);
+    color: white !important;
+    text-align: center;
+    padding: 14px;
+    border-radius: 50px;
+    border-bottom: none !important;
+  }
+
+  /* ── BACK TO TOP ── */
+  #btt {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    width: 46px; height: 46px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(29,106,74,0.35);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 900;
+    line-height: 1;
+  }
+  #btt.visible { opacity: 1; transform: translateY(0); }
+  #btt:hover { background: var(--green-mid); }
+
+  /* ── COUNTER ANIMATION ── */
+  .impact-num[data-count] { transition: none; }
+
+  /* ── FORM SUCCESS STATE ── */
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 48px 24px;
+  }
+  .form-success.show { display: block; }
+  .form-success .success-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+  .form-success h3 {
+    font-size: 22px;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+  .form-success p { color: var(--muted); font-size: 15px; }
+  .contact-form.submitted form { display: none; }
+  .contact-form.submitted .form-success { display: block; }
+
+  /* ── STICKY NAV SHADOW ── */
+  nav.scrolled {
+    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+  }
+
+  /* ── NEWSLETTER STRIP ── */
+  .newsletter-strip {
+    background: white;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 5%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+  }
+  .newsletter-strip h3 {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  .newsletter-strip p {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 0;
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .newsletter-form input {
+    border: none;
+    background: transparent;
+    padding: 12px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    width: 260px;
+    outline: none;
+    color: var(--dark);
+  }
+  .newsletter-form button {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .newsletter-form button:hover { background: var(--green-mid); }
+  @media (max-width: 700px) {
+    .newsletter-strip { grid-template-columns: 1fr; }
+    .newsletter-form input { width: 100%; }
+  }
+
+  /* ── IMPACT TIMELINE STRIP ── */
+  .timeline-strip {
+    padding: 60px 5%;
+    background: white;
+    overflow-x: auto;
+  }
+  .timeline-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    min-width: 600px;
+    position: relative;
+  }
+  .timeline-inner::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 40px;
+    right: 40px;
+    height: 2px;
+    background: var(--border);
+    z-index: 0;
+  }
+  .timeline-step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .t-dot {
+    width: 44px; height: 44px;
+    background: white;
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .t-year {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 4px;
+  }
+  .t-event {
+    font-size: 12px;
+    color: var(--muted);
+    max-width: 110px;
+    margin: 0 auto;
+    line-height: 1.4;
+  }
+
+  /* ── SOCIAL ICONS UPGRADE (footer) ── */
+  .social-fb { background: rgba(24,119,242,0.1) !important; color: #1877F2 !important; }
+  .social-ig { background: rgba(225,48,108,0.1) !important; color: #E1306C !important; }
+  .social-tw { background: rgba(29,161,242,0.1) !important; color: #1DA1F2 !important; }
+  .social-li { background: rgba(10,102,194,0.1) !important; color: #0A66C2 !important; }
+  .social-yt { background: rgba(255,0,0,0.1) !important; color: #FF0000 !important; }
+  .social-btn:hover.social-fb, .social-btn:hover.social-ig,
+  .social-btn:hover.social-tw, .social-btn:hover.social-li,
+  .social-btn:hover.social-yt {
+    background: var(--green) !important;
+    color: white !important;
+  }
+
+  /* ── ACCREDITATION BADGES ── */
+  .accreditation-bar {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 32px 5%;
+    text-align: center;
+  }
+  .accreditation-bar p {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+  .badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .acc-badge {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .acc-badge span { color: var(--muted); font-weight: 400; font-size: 12px; }
+
+  /* ── STAT COUNTER ANIMATION ── */
+  @keyframes countUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── DONATE IMPACT PREVIEW ── */
+  .donate-impact {
+    margin: 0 auto 32px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 20px 32px;
+    max-width: 460px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s;
+  }
+
+  /* ── PROGRAM CARD — BENEFICIARY BADGE ── */
+  .beneficiary-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 50px;
+    margin-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item"><span class="trust-icon">✅</span> 80G Tax Exemption</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="trust-icon">🏛️</span> 12A Certified</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="trust-icon">🌐</span> FCRA Approved</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="trust-icon">⭐</span> 4.9 GuideStar Rating</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="trust-icon">🔒</span> 96% Funds to Programs</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">A</div>
+    <span class="logo-text">Aasha<span>Kiran</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#donate" class="nav-cta">Donate Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#programs" onclick="closeMobile()">Programs</a>
+  <a href="#impact" onclick="closeMobile()">Impact</a>
+  <a href="#team" onclick="closeMobile()">Team</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="#donate" class="m-cta" onclick="closeMobile()">Donate Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">Registered NGO · Since 2012</div>
+    <h1>Empowering Lives,<br><em>Kindling Hope</em></h1>
+    <p class="hero-desc">AashaKiran Foundation works at the grassroots to uplift underprivileged communities through education, healthcare, women empowerment, and environmental stewardship.</p>
+    <div class="hero-actions">
+      <a href="#donate" class="btn-primary">Donate & Make a Difference</a>
+      <a href="#programs" class="btn-outline">Explore Programs</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <h3>12K+</h3>
+        <p>Lives Impacted</p>
+      </div>
+      <div class="stat-item">
+        <h3>38</h3>
+        <p>Villages Reached</p>
+      </div>
+      <div class="stat-item">
+        <h3>96%</h3>
+        <p>Funds to Programs</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-main">
+      <div class="float-badge float-badge-top">⭐ 4.9 · Transparency Rated</div>
+      <div class="hero-card-img">
+        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&q=80" alt="Tree planting campaign" loading="lazy">
+      </div>
+      <div class="hero-card-tag">Active Campaign</div>
+      <h3>Plant 10,000 Trees — Monsoon 2025</h3>
+      <p>Help us restore green cover in arid zones of Rajasthan and Gujarat with native species.</p>
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+      <div class="progress-label">
+        <span>₹7.3L raised</span>
+        <span>73% of ₹10L goal</span>
+      </div>
+      <div class="float-badge float-badge-bottom">✅ 1,240 donors this month</div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION BANNER -->
+<section class="mission">
+  <p class="section-label" style="color: rgba(255,255,255,0.6);">Our Mission</p>
+  <h2>"Every child deserves an education. Every family deserves dignity. Every community deserves a future."</h2>
+  <p>We believe lasting change comes from within communities. Our field workers, volunteers, and local partners co-create solutions rooted in respect and equity.</p>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <p class="section-label">What We Do</p>
+  <h2 class="section-title">Our Programs & Causes</h2>
+  <p class="section-sub">Six pillars of change — each addressing a critical need identified directly from our beneficiary communities.</p>
+
+  <div class="programs-grid">
+    <div class="program-card">
+      <div class="program-card-img">
+        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=500&q=80" alt="Education program">
+      </div>
+      <div class="program-icon icon-green">📚</div>
+      <h3>VIDYA — Education</h3>
+      <p>Free schooling, digital literacy, and scholarship support for children in rural and tribal areas across 38 villages.</p>
+      <div class="card-meta">
+        <span class="card-count">3,200 children enrolled</span>
+        <a href="#" class="card-link">Learn more →</a>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <div class="program-card-img">
+        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=500&q=80" alt="Healthcare program">
+      </div>
+      <div class="program-icon icon-rose">🏥</div>
+      <h3>AAROGYA — Healthcare</h3>
+      <p>Mobile health clinics, maternal care, nutrition drives, and mental health awareness camps for underserved families.</p>
+      <div class="card-meta">
+        <span class="card-count">8,400 consultations/year</span>
+        <a href="#" class="card-link">Learn more →</a>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <div class="program-card-img">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80" alt="Women empowerment">
+      </div>
+      <div class="program-icon icon-amber">💪</div>
+      <h3>SHAKTI — Women's Empowerment</h3>
+      <p>Skill development, micro-financing, self-help groups, and legal aid enabling women's economic independence.</p>
+      <div class="card-meta">
+        <span class="card-count">1,800 women empowered</span>
+        <a href="#" class="card-link">Learn more →</a>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <div class="program-card-img">
+        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&q=80" alt="Environment program">
+      </div>
+      <div class="program-icon icon-green">🌳</div>
+      <h3>PRAKRITI — Environment</h3>
+      <p>Tree plantation, water conservation, clean energy adoption, and waste management initiatives with community ownership.</p>
+      <div class="card-meta">
+        <span class="card-count">42,000 trees planted</span>
+        <a href="#" class="card-link">Learn more →</a>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <div class="program-card-img">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=500&q=80" alt="Child welfare">
+      </div>
+      <div class="program-icon icon-blue">🧒</div>
+      <h3>BACHPAN — Child Welfare</h3>
+      <p>Rescue and rehabilitation of child laborers, nutrition programs for malnourished children, play-based learning centers.</p>
+      <div class="card-meta">
+        <span class="card-count">620 children rehabilitated</span>
+        <a href="#" class="card-link">Learn more →</a>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <div class="program-card-img">
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=500&q=80" alt="Rural farming">
+      </div>
+      <div class="program-icon icon-purple">🌾</div>
+      <h3>KISAAN — Rural Livelihood</h3>
+      <p>Sustainable farming training, crop insurance awareness, and digital market linkages for smallholder farmers.</p>
+      <div class="card-meta">
+        <span class="card-count">940 farmers supported</span>
+        <a href="#" class="card-link">Learn more →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background: white;">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-img-card">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80" alt="Children in classroom">
+      </div>
+      <div class="about-img-card">
+        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400&q=80" alt="Community volunteers">
+      </div>
+      <div class="about-img-card">
+        <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=400&q=80" alt="Nature and plants">
+      </div>
+      <div class="about-img-card">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=80" alt="Healthcare worker">
+      </div>
+    </div>
+    <div class="about-content">
+      <p class="section-label">About Us</p>
+      <h2 class="section-title">Rooted in Communities Since 2012</h2>
+      <p style="color: var(--muted); font-size: 16px; line-height: 1.8; margin-bottom: 16px;">
+        AashaKiran Foundation was born from a simple belief — that no child's future should be decided by the family they were born into. Over 12 years, we've grown from a 5-person volunteer team to a 120-member network spanning 4 states.
+      </p>
+      <p style="color: var(--muted); font-size: 16px; line-height: 1.8; margin-bottom: 24px;">
+        We are registered under the Societies Registration Act, hold 80G & 12A certifications, and are FCRA approved for international donations.
+      </p>
+
+      <div class="values-list">
+        <div class="value-item">
+          <div class="value-dot"></div>
+          <div>
+            <h4>Community-Led, Always</h4>
+            <p>Programs are co-designed with beneficiaries, ensuring relevance and ownership.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-dot"></div>
+          <div>
+            <h4>Radical Transparency</h4>
+            <p>96 paise of every rupee goes directly to programs. Annual reports published openly.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-dot"></div>
+          <div>
+            <h4>Long-Term Commitment</h4>
+            <p>We work in a community for a minimum of 5 years to ensure sustainable change.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <p class="section-label" style="text-align: center;">Our Impact</p>
+  <h2 class="section-title" style="text-align: center; margin-bottom: 12px;">Numbers that Tell Our Story</h2>
+  <p class="section-sub" style="text-align: center; margin: 0 auto 48px;">Measured, verified, and growing — every year since 2012.</p>
+
+  <div class="impact-grid">
+    <div class="impact-card">
+      <div class="impact-num">12,400+</div>
+      <div class="impact-label">Individuals Directly Benefited</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-num">38</div>
+      <div class="impact-label">Villages & Slums Covered</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-num">₹4.2Cr</div>
+      <div class="impact-label">Disbursed in Scholarships</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-num">96%</div>
+      <div class="impact-label">Funds Directly to Programs</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" style="background: white;">
+  <p class="section-label">The People Behind the Work</p>
+  <h2 class="section-title">Our Leadership Team</h2>
+  <p class="section-sub">Professionals who left lucrative careers to serve those who need it most.</p>
+
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar av-1">RS</div>
+      <h3>Rajani Sharma</h3>
+      <p class="role">Founder & Executive Director</p>
+      <p>Former IAS officer. 20+ years in rural development policy before founding AashaKiran in 2012.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar av-2">AM</div>
+      <h3>Arjun Mehrotra</h3>
+      <p class="role">Head of Programs</p>
+      <p>Social work PhD from TISS. Designed our community-led model adopted across all 6 programs.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar av-3">PK</div>
+      <h3>Priya Krishnan</h3>
+      <p class="role">Head of Finance & Compliance</p>
+      <p>Chartered Accountant with expertise in non-profit governance, FCRA, and CSR compliance.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar av-4">VN</div>
+      <h3>Vikram Nair</h3>
+      <p class="role">Director of Field Operations</p>
+      <p>15 years on ground in tribal districts of MP and Jharkhand. Leads our 120-member field team.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="section-label">Voices from the Field</p>
+  <h2 class="section-title">Stories of Change</h2>
+  <p class="section-sub">Real people. Real transformation. Verified by our field team.</p>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p>Because of VIDYA's scholarship, I'm the first girl in my village to attend college. I'm studying to become a teacher so I can come back and help others like me.</p>
+      <div class="testi-author">
+        <div class="testi-av">SB</div>
+        <div>
+          <p class="testi-name">Sunita Bai, 19</p>
+          <p class="testi-loc">VIDYA Scholar · Barwani, MP</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p>The SHAKTI self-help group gave me a micro-loan of ₹25,000. Today my tailoring business earns enough to send both my children to school — without borrowing from moneylenders.</p>
+      <div class="testi-author">
+        <div class="testi-av">KD</div>
+        <div>
+          <p class="testi-name">Kamla Devi, 34</p>
+          <p class="testi-loc">SHAKTI Member · Dahod, Gujarat</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p>The AAROGYA mobile clinic came to our hamlet at the right time. My wife's delivery was handled safely — something unthinkable just three years ago before AashaKiran arrived here.</p>
+      <div class="testi-author">
+        <div class="testi-av">RM</div>
+        <div>
+          <p class="testi-name">Raju Malave, 28</p>
+          <p class="testi-loc">AAROGYA Beneficiary · Nandurbar</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <p class="section-label">From the Field</p>
+  <h2 class="section-title">Our Work in Pictures</h2>
+  <p class="section-sub">A glimpse into the lives we touch, the places we work, and the change we build together.</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-item tall">
+      <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80" alt="Children learning">
+      <div class="gallery-overlay"><span class="gallery-caption">BACHPAN — Learning Centers</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=500&q=80" alt="Women group">
+      <div class="gallery-overlay"><span class="gallery-caption">SHAKTI — Women's SHG</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&q=80" alt="Tree planting">
+      <div class="gallery-overlay"><span class="gallery-caption">PRAKRITI — Tree Drive</span></div>
+    </div>
+    <div class="gallery-item tall">
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="Healthcare">
+      <div class="gallery-overlay"><span class="gallery-caption">AAROGYA — Mobile Clinic</span></div>
+    </div>
+    <div class="gallery-item wide">
+      <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=700&q=80" alt="Farming">
+      <div class="gallery-overlay"><span class="gallery-caption">KISAAN — Farmer Training Camp</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80" alt="School">
+      <div class="gallery-overlay"><span class="gallery-caption">VIDYA — Village School</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY TIMELINE -->
+<div class="timeline-strip">
+  <p class="section-label" style="text-align:center; margin-bottom:36px;">Our Journey</p>
+  <div class="timeline-inner">
+    <div class="timeline-step">
+      <div class="t-dot">🌱</div>
+      <div class="t-year">2012</div>
+      <div class="t-event">Founded in Navi Mumbai by Rajani Sharma</div>
+    </div>
+    <div class="timeline-step">
+      <div class="t-dot">📚</div>
+      <div class="t-year">2014</div>
+      <div class="t-event">VIDYA program launches — 5 village schools</div>
+    </div>
+    <div class="timeline-step">
+      <div class="t-dot">🏥</div>
+      <div class="t-year">2016</div>
+      <div class="t-event">First AAROGYA mobile clinic deployed</div>
+    </div>
+    <div class="timeline-step">
+      <div class="t-dot">🌐</div>
+      <div class="t-year">2018</div>
+      <div class="t-event">FCRA approval — global donations enabled</div>
+    </div>
+    <div class="timeline-step">
+      <div class="t-dot">💪</div>
+      <div class="t-year">2021</div>
+      <div class="t-event">SHAKTI reaches 1,000 women empowered</div>
+    </div>
+    <div class="timeline-step">
+      <div class="t-dot">🏆</div>
+      <div class="t-year">2025</div>
+      <div class="t-event">12,400+ lives impacted across 4 states</div>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER STRIP -->
+<div class="newsletter-strip">
+  <div>
+    <h3>Stay Connected with Our Work</h3>
+    <p>Monthly field updates, impact stories, and volunteer opportunities — straight to your inbox.</p>
+  </div>
+  <div class="newsletter-form">
+    <input type="email" placeholder="your@email.com" id="nl-email">
+    <button onclick="subscribeNewsletter()">Subscribe →</button>
+  </div>
+</div>
+
+<!-- DONATE -->
+<section class="donate" id="donate">
+  <p class="section-label" style="color: rgba(255,255,255,0.5); margin-bottom: 12px;">Make a Difference</p>
+  <h2>Your Generosity Transforms Lives</h2>
+  <p>₹500 funds a child's books for a year. ₹2,000 sponsors a health camp day. ₹10,000 plants 50 trees. Every rupee counts.</p>
+
+  <div class="donate-options">
+    <button class="donate-amt" onclick="setAmt(this, '₹250 provides a child\'s stationery kit for an entire school year.')">₹250</button>
+    <button class="donate-amt active" onclick="setAmt(this, '₹500 funds a child\'s books and learning materials for a full year.')">₹500</button>
+    <button class="donate-amt" onclick="setAmt(this, '₹1,000 sponsors a family\'s health camp visit and medicines.')">₹1,000</button>
+    <button class="donate-amt" onclick="setAmt(this, '₹2,500 seeds a woman\'s micro-enterprise through SHAKTI SHG.')">₹2,500</button>
+    <button class="donate-amt" onclick="setAmt(this, 'Enter your amount below and make a difference your way.')">Custom</button>
+  </div>
+
+  <div class="donate-impact" id="donate-impact">
+    📖 ₹500 funds a child's books and learning materials for a full year.
+  </div>
+
+  <a href="#contact" class="btn-donate">Donate Securely Now →</a>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get in Touch</p>
+  <h2 class="section-title">Contact Us</h2>
+  <p class="section-sub">Whether you want to volunteer, donate, partner, or just learn more — we'd love to hear from you.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Let's Build the Future Together</h3>
+      <p>We respond to all inquiries within 48 hours. For urgent matters, call our helpline directly.</p>
+
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Registered Office</h4>
+          <p>42, Seva Marg, Sector 12, Navi Mumbai, Maharashtra — 400703</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Helpline</h4>
+          <p>+91 98200 12345 (Mon–Sat, 10am–6pm)</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <h4>Email</h4>
+          <p>connect@aashakiran.org</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🤝</div>
+        <div>
+          <h4>Volunteer / CSR Partnerships</h4>
+          <p>partnerships@aashakiran.org</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-success">
+        <div class="success-icon">🙏</div>
+        <h3>Message Received!</h3>
+        <p>Thank you for reaching out. Our team will get back to you within 48 hours.</p>
+      </div>
+      <form>
+      <h3 style="font-size: 20px; margin-bottom: 24px;">Send a Message</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Aryan">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Sharma">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label>I want to…</label>
+        <select>
+          <option>Donate</option>
+          <option>Volunteer</option>
+          <option>Explore CSR Partnership</option>
+          <option>Learn About Programs</option>
+          <option>Media Inquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us how you'd like to help or what you'd like to know…"></textarea>
+      </div>
+      <button onclick="submitForm()" class="btn-primary" style="width: 100%; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 15px;">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ACCREDITATION BAR -->
+<div class="accreditation-bar">
+  <p>Recognised & Certified By</p>
+  <div class="badge-row">
+    <div class="acc-badge">🏛️ Societies Registration Act <span>Maharashtra</span></div>
+    <div class="acc-badge">✅ Section 80G <span>Income Tax Exemption</span></div>
+    <div class="acc-badge">📋 Section 12A <span>IT Department</span></div>
+    <div class="acc-badge">🌐 FCRA Approved <span>MHA, Govt. of India</span></div>
+    <div class="acc-badge">⭐ GuideStar <span>Platinum Seal</span></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <p class="footer-logo-text">Aasha<span>Kiran</span> Foundation</p>
+      <p>Empowering communities through education, healthcare, and sustainable livelihoods since 2012. Registered NGO · 80G · 12A · FCRA Approved.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#">VIDYA — Education</a></li>
+        <li><a href="#">AAROGYA — Health</a></li>
+        <li><a href="#">SHAKTI — Women</a></li>
+        <li><a href="#">PRAKRITI — Environment</a></li>
+        <li><a href="#">BACHPAN — Child Welfare</a></li>
+        <li><a href="#">KISAAN — Farmers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Organisation</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Annual Reports</a></li>
+        <li><a href="#">Financials</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <ul>
+        <li><a href="#">Donate</a></li>
+        <li><a href="#">Volunteer</a></li>
+        <li><a href="#">CSR Partnerships</a></li>
+        <li><a href="#">Fundraise for Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 AashaKiran Foundation. All rights reserved. CIN: U85300MH2012NPL230456</span>
+    <div class="social-links">
+      <a href="#" class="social-btn social-fb" title="Facebook">f</a>
+      <a href="#" class="social-btn social-ig" title="Instagram">📸</a>
+      <a href="#" class="social-btn social-tw" title="Twitter">𝕏</a>
+      <a href="#" class="social-btn social-li" title="LinkedIn">in</a>
+      <a href="#" class="social-btn social-yt" title="YouTube">▶</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+  /* ── SCROLL PROGRESS ── */
+  const progressBar = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    progressBar.style.width = (scrollTop / docHeight * 100) + '%';
+
+    /* nav shadow */
+    document.getElementById('main-nav').classList.toggle('scrolled', scrollTop > 10);
+
+    /* back to top */
+    document.getElementById('btt').classList.toggle('visible', scrollTop > 400);
+  }, { passive: true });
+
+  /* ── HAMBURGER MOBILE MENU ── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+
+  /* ── DONATE AMOUNT ── */
+  function setAmt(btn, impact) {
+    document.querySelectorAll('.donate-amt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (impact) {
+      const el = document.getElementById('donate-impact');
+      el.style.opacity = '0';
+      setTimeout(() => {
+        el.textContent = '💛 ' + impact;
+        el.style.opacity = '1';
+      }, 200);
+    }
+  }
+
+  /* ── ANIMATED COUNTERS ── */
+  function animateCounter(el) {
+    const raw = el.textContent.trim();
+    const hasPlus = raw.includes('+');
+    const hasCr   = raw.includes('Cr');
+    const hasRs   = raw.startsWith('₹');
+    const hasPercent = raw.includes('%');
+    const numStr = raw.replace(/[^0-9.]/g, '');
+    const target = parseFloat(numStr);
+    if (isNaN(target)) return;
+    const duration = 1800;
+    const steps = 60;
+    const increment = target / steps;
+    let current = 0;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) { current = target; clearInterval(timer); }
+      let display = hasCr ? current.toFixed(1) : Math.floor(current).toLocaleString('en-IN');
+      if (hasRs) display = '₹' + display;
+      if (hasCr) display = '₹' + display + 'Cr';
+      if (hasPlus) display += '+';
+      if (hasPercent) display += '%';
+      el.textContent = display;
+    }, duration / steps);
+  }
+
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(e.target);
+        counterObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.impact-num, .stat-item h3').forEach(el => counterObs.observe(el));
+
+  /* ── FORM SUBMIT ── */
+  function submitForm() {
+    const inputs = document.querySelectorAll('.contact-form input, .contact-form textarea');
+    let valid = true;
+    inputs.forEach(i => {
+      if (!i.value.trim()) {
+        i.style.borderColor = '#E53E3E';
+        valid = false;
+        setTimeout(() => i.style.borderColor = '', 2000);
+      }
+    });
+    if (!valid) { alert('Please fill in all fields before sending. 🙏'); return; }
+    const cf = document.querySelector('.contact-form');
+    cf.classList.add('submitted');
+    cf.querySelector('form') && (cf.querySelector('form').style.display = 'none');
+    const success = cf.querySelector('.form-success');
+    if (success) success.classList.add('show');
+  }
+
+  /* ── NEWSLETTER ── */
+  function subscribeNewsletter() {
+    const email = document.getElementById('nl-email').value.trim();
+    if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
+    const btn = document.querySelector('.newsletter-form button');
+    btn.textContent = '✓ Subscribed!';
+    btn.style.background = '#2E8B62';
+    document.getElementById('nl-email').value = '';
+    setTimeout(() => { btn.textContent = 'Subscribe →'; btn.style.background = ''; }, 3000);
+  }
+
+  /* ── SMOOTH SCROLL with NAV OFFSET ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.offsetTop - 68, behavior: 'smooth' });
+      }
+    });
+  });
+
+  /* ── CARD SCROLL REVEAL ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.program-card, .team-card, .testimonial-card, .impact-card, .timeline-step, .acc-badge').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = `opacity 0.5s ease ${i * 0.07}s, transform 0.5s ease ${i * 0.07}s`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
